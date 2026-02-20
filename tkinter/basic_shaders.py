@@ -1,4 +1,5 @@
 import math
+import time
 import tkinter as tk
 
 
@@ -16,32 +17,30 @@ def draw(shader, width, height):
 
 def main(shader):
     label = tk.Label()
+    t0 = time.perf_counter()
     img = tk.PhotoImage(data=draw(shader, 256, 256)).zoom(2, 2)
+    t1 = time.perf_counter()
+    print(f"Render time: {(t1 - t0) * 1000:.2f} ms")
     label.pack()
     label.config(image=img)
     tk.mainloop()
 
 
-def circle(x, y, r):
-    return math.sqrt(x**2 + y**2) - r
+def shader_black_square(x, y):
+    if 0.2 < x < 0.8 and 0.2 < y < 0.8:
+        return 0, 0, 0
+    return 1, 1, 1
 
-def box(x, y, size):
-    half = size / 2
+def shader_sphere(x, y):
+    x_center = 0.5
+    y_center = 0.5
+    radius = 0.4
 
-    dx = abs(x) - half
-    dy = abs(y) - half
+    a = ((x - 0.53) ** 2 + (y - 0.53) ** 2) / radius ** 2
+    b = ((x - 0.47) ** 2 + (y - 0.47) ** 2) / radius ** 2
 
-    outside_dist = math.sqrt(max(dx, 0)**2 + max(dy, 0)**2)
-    inside_dist = min(max(dx, dy), 0)
-
-    return outside_dist + inside_dist
+    return 1-a, 1-b, 0
 
 
-def sdf_func(x, y):
-    return box(x, y, 0.8)
-
-def shader(x, y):
-    d = sdf_func(x - 0.5, y - 0.5)
-    return d > 0, abs(d) * 3, 0
-
-main(shader)
+if __name__ == '__main__':
+    main(shader_sphere)

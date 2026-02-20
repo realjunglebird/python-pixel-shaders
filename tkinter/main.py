@@ -37,26 +37,9 @@ def main(shader):
         label.image = img
 
         root.after(100, update)
-
-    # img = tk.PhotoImage(data=draw(shader, 256, 256)).zoom(2, 2)
-    # label.config(image=img)
     update()
     root.mainloop()
 
-def shader_black_square(x, y):
-    if 0.2 < x < 0.8 and 0.2 < y < 0.8:
-        return 0, 0, 0
-    return 1, 1, 1
-
-def shader_sphere(x, y):
-    x_center = 0.5
-    y_center = 0.5
-    radius = 0.4
-
-    a = ((x - 0.53) ** 2 + (y - 0.53) ** 2) / radius ** 2
-    b = ((x - 0.47) ** 2 + (y - 0.47) ** 2) / radius ** 2
-
-    return 1-a, 1-b, 0
 
 # region PACMAN
 
