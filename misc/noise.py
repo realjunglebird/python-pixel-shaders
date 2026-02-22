@@ -33,8 +33,8 @@ def shader_noise(x, y):
     f3 = lambda x: 8*f2(x) + 4*(f2(2*x)) + 8*f2(4*x)# + 5*math.sin(x)
     f4 = lambda x: 16*f2(f3(6*x)) + 2*f2(f3(4*x)) + 8*f2(f3(6*x))
 
-    value_x = f4(256*x)
-    value_y = f4(256*y)
+    value_x = f4(20*x)
+    value_y = f4(20*y)
     value = (value_x + value_y) / 2.0
     value_normalized = value / 20.0
 
@@ -66,7 +66,7 @@ def shader_noise_better(x, y):
 
         return result
 
-    value = noise2d(256 * x, 256 * y)
+    value = noise2d(20 * x, 20 * y)
     return value, value, value
 
 if __name__ == '__main__':

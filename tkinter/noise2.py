@@ -21,24 +21,13 @@ def main(shader):
     label.config(image=img)
     tk.mainloop()
 
-
-# ===============================
-# ШУМ (hash noise)
-# ===============================
-
 def noise(x, y):
-    # обычный псевдослучайный шум без random
-    # детерминированный, без состояния
     return (math.sin(x * 12.9898 + y * 78.233) * 43758.5453) % 1.0
-
-
-# ===============================
-# SHADER
-# ===============================
 
 def shader(x, y):
     n = noise(x, y)
-    return n, n, n   # grayscale noise
+    return n, n, n
 
 
-main(shader)
+if __name__ == '__main__':
+    main(shader)

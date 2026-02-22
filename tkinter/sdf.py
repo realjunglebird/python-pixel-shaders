@@ -22,8 +22,8 @@ def main(shader):
     tk.mainloop()
 
 
-def circle(x, y, r):
-    return math.sqrt(x**2 + y**2) - r
+def sphere(x, y, z=0, r=0.2):
+    return math.sqrt(x**2 + y**2 + z**2) - r
 
 def box(x, y, size):
     half = size / 2
@@ -36,11 +36,20 @@ def box(x, y, size):
 
     return outside_dist + inside_dist
 
+def union(a, b):
+    return min(a, b)
+
+def intersect(a, b):
+    return max(a, b)
+
+def difference(fig1, fig2):
+    return max(fig1, -fig2)
 
 def sdf_func(x, y):
-    return circle(x, y, 0.45)
+    return union(union(sphere(x, y, r=0.3), sphere(x-0.2, y+0.25, r=0.15)), sphere(x+0.2, y+0.25, r=0.15))
 
 def shader(x, y):
+    center_x, center_y = x-0.5, y-0.5
     d = sdf_func(x - 0.5, y - 0.5)
     return d > 0, abs(d) * 3, 0
 

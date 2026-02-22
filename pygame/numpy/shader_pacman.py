@@ -1,7 +1,7 @@
 import numpy as np
 
 
-# ===== PACMAN BODY =====
+# Body mask
 def pacman_body(x, y):
     x_center = 0.5
     y_center = 0.5
@@ -18,7 +18,7 @@ def pacman_body(x, y):
 
     return body
 
-# ===== PACMAN EYE =====
+# Eye mask
 def pacman_eye(x, y):
     x_center = 0.65
     y_center = 0.25
@@ -35,7 +35,7 @@ def pacman_eye(x, y):
     return eye
 
 
-# ===== PACMAN MOUTH =====
+# Mouth mask
 def pacman_mouth(x, y, k):
     cx, cy = 0.5, 0.5
 
@@ -55,7 +55,7 @@ def pacman_mouth(x, y, k):
     return mouth
 
 
-# ===== COMPOSE SHADER =====
+# Composed shader
 def shader_pacman(x, y, k):
     body  = pacman_body(x, y)
     eye   = pacman_eye(x, y)
@@ -66,7 +66,7 @@ def shader_pacman(x, y, k):
     return rgb[..., 0], rgb[..., 1], rgb[..., 2]
 
 
-# ===== ANIMATED SHADER =====
-def pacman(x, y, t):
+# Animated shader
+def shader_pacman_animated(x, y, t):
     k = 0.5 + 0.5 * np.sin(t * 5.0)
     return shader_pacman(x, y, k)

@@ -1,9 +1,10 @@
 import pygame
 import time
 
-from pygame.examples.grid import WINDOW_WIDTH
-
+from shader_graph import shader_sin
 from shader_pacman import *
+from shader_noise import *
+from shader_value_noise import *
 
 
 # Window settings
@@ -13,21 +14,21 @@ FPS = 60                    # target FPS
 
 # Renderer
 def draw(shader, width, height, t):
-    # coordinate grid
+    # setting up coordinate grid (normalized)
     x = np.linspace(0.0, 1.0, width, endpoint=False)
     y = np.linspace(0.0, 1.0, height, endpoint=False)
     X, Y = np.meshgrid(x, y)
 
-    # shader
+    # applying a shader
     r, g, b = shader(X, Y, t)
 
-    # stack → (H, W, 3)
+    # composing RGB image
     img = np.stack([r, g, b], axis=-1)
 
-    # clamp
+    # clamping values
     np.clip(img, 0.0, 1.0, out=img)
 
-    # float → uint8
+    # converting float [0, 1] to uint8 [0, 255]
     img = (img * 255).astype(np.uint8)
 
     return img
@@ -36,7 +37,6 @@ def draw(shader, width, height, t):
 def main(shader):
     pygame.init()
     screen = pygame.display.set_mode((WIN_W, WIN_H))
-    pygame.display.set_caption("Animated CPU Shader (NumPy)")
     clock = pygame.time.Clock()
 
     start_time = time.perf_counter()
@@ -47,7 +47,7 @@ def main(shader):
             if event.type == pygame.QUIT:
                 running = False
 
-        # time uniform
+        # calculating time uniform
         t = time.perf_counter() - start_time
 
         # rendering a frame
@@ -55,23 +55,27 @@ def main(shader):
         img = draw(shader, IMG_W, IMG_H, t)
         t1 = time.perf_counter()
 
+        # calculating render time
         render_ms = (t1 - t0)*1000
 
-        # numpy → pygame surface
+        # converting numpy to pygame surface
         surface = pygame.surfarray.make_surface(np.transpose(img, (1, 0, 2)))
+
+        # scale render to window res
         surface = pygame.transform.scale(surface, (WIN_W, WIN_H))
 
+        # draw surface on screen
         screen.blit(surface, (0, 0))
 
         pygame.display.set_caption(
-            f"Animated CPU Shader | render: {render_ms:.2f} ms | FPS: {clock.get_fps():.1f}"
+            f"render time: {render_ms:.2f} ms | FPS: {clock.get_fps():.1f}"
         )
 
-        pygame.display.flip()
-        clock.tick(FPS)
+        pygame.display.flip()   # update window
+        clock.tick(FPS)         #limit FPS
 
     pygame.quit()
 
 
 if __name__ == "__main__":
-    main(pacman)
+    main(shader_sin)
