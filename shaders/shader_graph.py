@@ -1,4 +1,4 @@
-from utils import *
+from shaders.utils import *
 
 def shader_curve(x, y, t):
     amplitude = 1.0
@@ -21,7 +21,6 @@ def shader_sin(X, Y, t):
 
     # формула кривой
     curve_y = np.sin(3 * Xn + t)
-
     thickness = 0.02
 
     # расстояние до кривой

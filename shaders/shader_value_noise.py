@@ -1,6 +1,6 @@
 import numpy as np
-from shader_noise import *
-from utils import lerp
+from shaders.shader_noise import *
+from shaders.utils import lerp
 
 def smoothstep(t):
     return t * t * (3 - 2 * t)

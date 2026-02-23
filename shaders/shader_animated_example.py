@@ -1,3 +1,5 @@
+from shaders.utils import *
+
 def shader_animated_example(x, y, t):
     """
     x, y : numpy arrays (H, W)
