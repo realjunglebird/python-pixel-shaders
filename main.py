@@ -129,6 +129,20 @@ def main(shader):
             height=VIEWPORT_H
         )
 
+    with dpg.window(
+        label="Shader Editor",
+        tag="shader_editor",
+        width=VIEWPORT_W,
+        height=VIEWPORT_H,
+    ):
+        dpg.add_input_text(
+            default_value="shader_source",
+            tag="shader_source",
+            multiline=True,
+            width=-1,
+            height=-1,
+        )
+
     dpg.create_viewport(
         title="Py Shader Lab",
         width=WIN_W,
